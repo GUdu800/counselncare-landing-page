@@ -1,0 +1,112 @@
+---
+import { BOOKING_EVENT_URL, WA_REGISTER_URL } from './rntData';
+import BookingIcon from './BookingIcon.astro';
+
+const faqs = [
+  {
+    q: 'Who is it for?',
+    a: 'Adults who find themselves repeatedly caught in future worry, replaying past events, regret and self-blame, or shame and resentment — and want practical ways to understand and respond to those thinking habits. It is a live group skills cohort, separate from 1-on-1 clinical therapy.',
+    open: true
+  },
+  {
+    q: 'What happens each week?',
+    a: 'We meet live online every Sunday from 8:30 to 10:00 PM across six weeks (1.5 months). Each session walks through that week’s core topic with clear concepts, examples, and practical exercises to try through the week.',
+    open: false
+  },
+  {
+    q: 'Are recordings provided?',
+    a: 'Yes. Session recordings are shared with registered participants so you can catch up if you miss a live Sunday or revisit a session later.',
+    open: false
+  },
+  {
+    q: 'What is included?',
+    a: 'Your ₹699 fee includes all 6 live online sessions (Sundays, 8:30–10:00 PM), the Participant Workbook, session recordings, and weekly practice homework.',
+    open: false
+  },
+  {
+    q: 'How do I join?',
+    a: 'Tap "Register for 6 Live Sessions – ₹699" to book directly via Counsel N Care’s official TealFeed event page. If you have any questions beforehand, tap "WhatsApp to Register" or message us on WhatsApp.',
+    open: false
+  }
+];
+---
+
+<section class="sec-block">
+  <div class="wrap">
+    <h2 class="sec-heading">Common Questions</h2>
+    <p class="sec-lead">Clear answers before you join the Sunday cohort</p>
+
+    <div class="faq-list">
+      {faqs.map((item) => (
+        <details class="faq-row" open={item.open}>
+          <summary>
+            <span>{item.q}</span>
+            <span class="faq-toggle" aria-hidden="true">+</span>
+          </summary>
+          <div class="faq-body">{item.a}</div>
+        </details>
+      ))}
+    </div>
+
+    <div class="included-box">
+      <div class="included-title">Included in Your ₹699 Registration</div>
+      <ul class="included-list">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+          <span><strong>Participant workbook</strong> — guided frameworks and reflection pages to use across the 6 weeks.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+          <span><strong>Session recordings</strong> — watch or revisit any session if you cannot attend live on a Sunday.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+          <span><strong>Weekly homework</strong> — simple, realistic exercises to practise the skills between sessions.</span>
+        </li>
+      </ul>
+    </div>
+
+    <a
+      href={BOOKING_EVENT_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="primary-book-btn"
+    >
+      <span class="btn-row">
+        <BookingIcon size={18} />
+        <span>Register for 6 Live Sessions – ₹699</span>
+      </span>
+      <span class="btn-note">Book your seat via Counsel N Care’s official event page</span>
+    </a>
+
+    <div class="quiet-wa-note">
+      Prefer to ask a question first?{' '}
+      <a href={WA_REGISTER_URL} target="_blank" rel="noopener noreferrer">
+        Message us on WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="mini-footer">
+  <strong>Counsel N Care · Aftab Siddiqui</strong>
+  RNT 6-Session Live Online Programme (Sundays, 8:30–10:00 PM) · Offered separately from 1-on-1 OCD &amp; anxiety therapy.
+  <br />
+  © 2026 Counsel N Care. All sessions respect participant confidentiality.
+</footer>
+
+<div class="sticky-bar">
+  <div class="sticky-meta-line">
+    <strong>Join RNT Programme – ₹699</strong>
+    <span>Sundays • 8:30–10:00 PM</span>
+  </div>
+  <a
+    href={BOOKING_EVENT_URL}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="sticky-book-btn"
+  >
+    <BookingIcon size={16} />
+    <span>Register for 6 Live Sessions – ₹699</span>
+  </a>
+</div>

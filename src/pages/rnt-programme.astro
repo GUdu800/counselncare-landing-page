@@ -1,0 +1,63 @@
+---
+import RntLayout from '../layouts/RntLayout.astro';
+import RntHeader from '../components/rnt/RntHeader.astro';
+import RntHero from '../components/rnt/RntHero.astro';
+import RntSelfCheck from '../components/rnt/RntSelfCheck.astro';
+import RntTopics from '../components/rnt/RntTopics.astro';
+import RntFacilitator from '../components/rnt/RntFacilitator.astro';
+import RntTimeline from '../components/rnt/RntTimeline.astro';
+import RntFaqAndCta from '../components/rnt/RntFaqAndCta.astro';
+---
+
+<RntLayout
+  title="Break the Cycle of Repetitive Negative Thinking | Counsel N Care"
+  description="6 LIVE online sessions over 1.5 months (Sundays, 8:30–10:00 PM) facilitated by Aftab Siddiqui. Understand repetitive negative thinking and practise evidence-informed skills. Programme Fee: ₹699."
+>
+  <RntHeader />
+  <main>
+    <RntHero />
+    <RntSelfCheck />
+    <RntTopics />
+    <RntFacilitator />
+    <RntTimeline />
+    <RntFaqAndCta />
+  </main>
+
+  <script is:inline>
+    (function () {
+      'use strict';
+
+      var options = document.querySelectorAll('[data-rnt-option]');
+      var responseBox = document.getElementById('rntResponseBox');
+
+      function updateRntSelfCheck() {
+        var selectedCount = 0;
+        options.forEach(function (btn) {
+          if (btn.classList.contains('selected')) {
+            selectedCount += 1;
+          }
+        });
+
+        if (!responseBox) return;
+
+        if (selectedCount > 0) {
+          responseBox.classList.add('active');
+          responseBox.textContent =
+            'This programme teaches practical ways to understand and respond to repetitive thinking.';
+        } else {
+          responseBox.classList.remove('active');
+          responseBox.textContent =
+            'Select any option above that matches your experience.';
+        }
+      }
+
+      options.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var isSelected = btn.classList.toggle('selected');
+          btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+          updateRntSelfCheck();
+        });
+      });
+    })();
+  </script>
+</RntLayout>

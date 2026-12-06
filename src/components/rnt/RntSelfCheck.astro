@@ -1,0 +1,57 @@
+---
+import { WA_REGISTER_URL } from './rntData';
+import WaIcon from './WaIcon.astro';
+
+const patterns = [
+  {
+    name: 'Future worry',
+    hint: 'Endless "what if" thoughts and worst-case scenarios about what might happen next'
+  },
+  {
+    name: 'Replaying the past',
+    hint: 'Mentally going over past moments, conversations, or outcomes again and again'
+  },
+  {
+    name: 'Regret & self-blame',
+    hint: 'Getting stuck in "if only I had done that differently" and harsh self-criticism'
+  },
+  {
+    name: 'Shame or resentment',
+    hint: 'Carrying heavy embarrassment, humiliation, or replayed hurt from past situations'
+  }
+];
+---
+
+<section class="sec-block">
+  <div class="wrap">
+    <h2 class="sec-heading">Which pattern do you experience most?</h2>
+    <p class="sec-lead">Tap one or more patterns below that feel closest to what you’ve been noticing lately:</p>
+
+    <div class="rnt-option-list" role="group" aria-label="Repetitive thinking patterns">
+      {patterns.map((p) => (
+        <button type="button" class="rnt-option-row" data-rnt-option={p.name} aria-pressed="false">
+          <span class="rnt-radio" aria-hidden="true">✓</span>
+          <div>
+            <div class="rnt-opt-title">{p.name}</div>
+            <div class="rnt-opt-hint">{p.hint}</div>
+          </div>
+        </button>
+      ))}
+    </div>
+
+    <div class="rnt-feedback" id="rntResponseBox" role="status" aria-live="polite">
+      Select any option above that matches your experience.
+    </div>
+
+    <a
+      href={WA_REGISTER_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="wa-inline-btn"
+      style="margin-top: 12px;"
+    >
+      <WaIcon size={17} />
+      <span>Ask a Question / Register – ₹699</span>
+    </a>
+  </div>
+</section>

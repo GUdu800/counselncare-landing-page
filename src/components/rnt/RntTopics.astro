@@ -1,0 +1,22 @@
+---
+import { WEEKLY_TOPICS } from './rntData';
+---
+
+<section class="sec-block sec-warm">
+  <div class="wrap">
+    <h2 class="sec-heading">What We Cover in 6 Live Sessions</h2>
+    <p class="sec-lead">Each Sunday session focuses on one core form of repetitive negative thinking and how to work with it:</p>
+
+    <div class="syllabus-list">
+      {WEEKLY_TOPICS.map((item) => (
+        <article class="syllabus-row">
+          <div class="syllabus-wk">{item.week}</div>
+          <div>
+            <h3 class="syllabus-title">{item.title}</h3>
+            <p class="syllabus-desc">{item.desc}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,24 @@
+---
+import { WEEKLY_TOPICS } from './rntData';
+---
+
+<section class="sec-block sec-warm">
+  <div class="wrap">
+    <h2 class="sec-heading">How the 6-Week Programme Works</h2>
+    <p class="sec-lead">A steady weekly rhythm designed for learning and practice over 1.5 months</p>
+
+    <div class="format-note">
+      <strong>Live Format &amp; Schedule</strong>
+      <p>6 live online sessions, Sunday 8:30–10:00 PM, with weekly practice homework.</p>
+    </div>
+
+    <div class="schedule-table">
+      {WEEKLY_TOPICS.map((step) => (
+        <div class="schedule-row">
+          <span class="schedule-wk">{step.week}</span>
+          <span class="schedule-name">{step.title}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
